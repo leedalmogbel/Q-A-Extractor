@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.database import engine, Base
+from app.models import User, Classroom, Quiz, PDFDocument, QuizAttempt
 
 app = FastAPI(title="Quiz Generator API")
 
