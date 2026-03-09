@@ -18,27 +18,37 @@ export default function QuizSettings() {
     };
 
     return (
-        <div style={{ maxWidth: 400, margin: "80px auto", padding: 24 }}>
-            <h1>Quiz Settings</h1>
+        <div className="page-narrow">
+            <div className="card" style={{ padding: 32 }}>
+                <h1 style={{ textAlign: "center", marginBottom: 8 }}>Configure Your Quest</h1>
+                <p className="text-sm text-muted text-center mb-6">Choose your challenge level before entering the arena</p>
 
-            <div style={{ marginBottom: 16 }}>
-                <label style={{ display: "block", marginBottom: 4, fontWeight: "bold" }}>Difficulty</label>
-                <select value={difficulty} onChange={(e) => setDifficulty(e.target.value)} style={{ width: "100%", padding: 8 }}>
-                    <option value="easy">Easy</option>
-                    <option value="medium">Medium</option>
-                    <option value="hard">Hard</option>
-                </select>
+                <div className="form-group">
+                    <label>Difficulty</label>
+                    <div className="difficulty-group">
+                        {["easy", "medium", "hard"].map((d) => (
+                            <button
+                                key={d}
+                                type="button"
+                                className={`difficulty-btn ${difficulty === d ? "active" : ""}`}
+                                onClick={() => setDifficulty(d)}
+                            >
+                                {d}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                <div className="form-group">
+                    <label>Quiz Type</label>
+                    <select value={quizType} onChange={(e) => setQuizType(e.target.value)}>
+                        <option value="multiple_choice">Multiple Choice</option>
+                        <option value="fill_in_blank">Fill in the Blanks</option>
+                    </select>
+                </div>
+
+                <button className="btn-gold btn-lg btn-full mt-6" onClick={handleStart}>Begin Quest</button>
             </div>
-
-            <div style={{ marginBottom: 24 }}>
-                <label style={{ display: "block", marginBottom: 4, fontWeight: "bold" }}>Quiz Type</label>
-                <select value={quizType} onChange={(e) => setQuizType(e.target.value)} style={{ width: "100%", padding: 8 }}>
-                    <option value="multiple_choice">Multiple Choice</option>
-                    <option value="fill_in_blank">Fill in the Blanks</option>
-                </select>
-            </div>
-
-            <button onClick={handleStart} style={{ width: "100%", padding: 12, fontSize: 16 }}>Start Quiz</button>
         </div>
     );
 }

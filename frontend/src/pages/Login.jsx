@@ -22,15 +22,30 @@ export default function Login() {
     };
 
     return (
-        <div style={{ maxWidth: 400, margin: "80px auto", padding: 24 }}>
-            <h1>Login</h1>
-            {error && <p style={{ color: "red" }}>{error}</p>}
-            <form onSubmit={handleSubmit}>
-                <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ display: "block", width: "100%", marginBottom: 12, padding: 8 }} />
-                <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ display: "block", width: "100%", marginBottom: 12, padding: 8 }} />
-                <button type="submit" style={{ width: "100%", padding: 10 }}>Login</button>
-            </form>
-            <p>Don't have an account? <Link to="/register">Register</Link></p>
+        <div className="auth-page">
+            <div className="auth-card">
+                <div className="auth-logo">Quiz Forge</div>
+                <h1>Welcome Back</h1>
+                <p className="auth-subtitle">Sign in to continue your quest</p>
+
+                {error && <div className="alert alert-error">{error}</div>}
+
+                <form onSubmit={handleSubmit}>
+                    <div className="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    </div>
+                    <div className="form-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter your password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+                    </div>
+                    <button type="submit" className="btn-primary btn-full btn-lg">Sign In</button>
+                </form>
+
+                <p className="auth-footer">
+                    Don't have an account? <Link to="/register">Create one</Link>
+                </p>
+            </div>
         </div>
     );
 }

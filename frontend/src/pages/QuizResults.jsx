@@ -5,28 +5,61 @@ export default function QuizResults() {
     const navigate = useNavigate();
     const data = location.state;
 
-    if (!data) return <p style={{ textAlign: "center", marginTop: 40 }}>No results available.</p>;
+    if (!data) return <div className="page"><p className="empty-state">No results available.</p></div>;
 
     const percentage = Math.round((data.score / data.total) * 100);
+    const grade = percentage >= 90 ? "Legendary" : percentage >= 70 ? "Skilled" : percentage >= 50 ? "Apprentice" : "Novice";
 
     return (
-        <div style={{ maxWidth: 700, margin: "40px auto", padding: 24 }}>
-            <h1>Quiz Results</h1>
-            <div style={{ textAlign: "center", marginBottom: 32, padding: 24, border: "2px solid #ccc", borderRadius: 8 }}>
-                <p style={{ fontSize: 48, fontWeight: "bold", margin: 0 }}>{data.score}/{data.total}</p>
-                <p style={{ fontSize: 24, color: percentage >= 70 ? "green" : percentage >= 50 ? "orange" : "red" }}>{percentage}%</p>
+        <div className="page">
+            <div className="page-header">
+                <h1>Quest Complete</h1>
             </div>
 
-            <h2>Answer Review</h2>
+            <div className="card text-center" style={{ padding: 40 }}>
+                <div className="score-ring" style={{
+                    background: percentage >= 70
+                        ? "linear-gradient(135deg, rgba(42,66,112,0.08), rgba(212,153,58,0.08))"
+                        : percentage >= 50
+                            ? "rgba(212,153,58,0.08)"
+                            : "rgba(196,64,64,0.06)"
+                }}>
+                    <span className="score-value">{data.score}/{data.total}</span>
+                    <span className="score-label">{percentage}%</span>
+                </div>
+                <p style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "1.2rem",
+                    fontWeight: 600,
+                    color: percentage >= 70 ? "var(--green-600)" : percentage >= 50 ? "var(--gold-400)" : "var(--red-500)",
+                }}>
+                    {grade}
+                </p>
+            </div>
+
+            <h2 className="mb-4">Answer Review</h2>
             {data.details.map((d, i) => (
-                <div key={i} style={{ marginBottom: 16, padding: 12, border: `1px solid ${d.correct ? "green" : "red"}`, borderRadius: 8, backgroundColor: d.correct ? "#f0fff0" : "#fff0f0" }}>
-                    <p><strong>Q{i + 1}:</strong> {d.correct ? "Correct" : "Incorrect"}</p>
-                    <p>Your answer: {d.your_answer || "(no answer)"}</p>
-                    {!d.correct && <p>Correct answer: {d.correct_answer}</p>}
+                <div key={i} className={`card ${d.correct ? "result-correct" : "result-incorrect"}`}>
+                    <div className="flex justify-between items-center" style={{ marginBottom: 8 }}>
+                        <span style={{ fontFamily: "var(--font-display)", fontSize: "0.85rem", color: "var(--ink-muted)" }}>Question {i + 1}</span>
+                        <span className={`badge ${d.correct ? "badge-easy" : "badge-hard"}`}>
+                            {d.correct ? "Correct" : "Incorrect"}
+                        </span>
+                    </div>
+                    <p className="text-sm" style={{ marginBottom: 4 }}>
+                        <span className="text-muted">Your answer:</span> {d.your_answer || "(no answer)"}
+                    </p>
+                    {!d.correct && (
+                        <p className="text-sm">
+                            <span className="text-muted">Correct answer:</span> <strong>{d.correct_answer}</strong>
+                        </p>
+                    )}
                 </div>
             ))}
 
-            <button onClick={() => navigate("/student")} style={{ marginTop: 24, padding: "12px 24px", fontSize: 16 }}>Back to Dashboard</button>
+            <div className="mt-6">
+                <button className="btn-primary btn-lg btn-full" onClick={() => navigate("/student")}>Return to Hall</button>
+            </div>
         </div>
     );
 }
